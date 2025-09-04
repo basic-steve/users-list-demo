@@ -1,0 +1,16 @@
+"*.{css,sass,scss}":
+  - prettier --write
+"!(**/__tests__/**/*).html":
+  - prettier --write
+"!(**/routeTree.gen).ts":
+  - prettier --write
+"*.{js,jsx,tsx}":
+  - prettier --write
+
+"*.json":
+  - prettier --write
+"!(pnpm-lock).yaml":
+  - prettier --write
+
+"*.md":
+  - prettier --write
