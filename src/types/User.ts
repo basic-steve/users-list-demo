@@ -2,6 +2,7 @@ import type { Address } from "~types/Address";
 import type { Bank } from "~types/Bank";
 import type { Company } from "~types/Company";
 import type { Hair } from "~types/Hair";
+import type { UserRole } from "~types/UserRole";
 
 export interface User {
   id: number;
@@ -31,5 +32,5 @@ export interface User {
   ssn: string;
   userAgent: string;
   crypto: Crypto;
-  role: "admin" | "moderator" | "user";
+  role: UserRole;
 }
