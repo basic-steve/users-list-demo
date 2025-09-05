@@ -32,6 +32,7 @@
     "noUncheckedSideEffectImports": true,
     "baseUrl": "./src",
     "paths": {
+      "~types/*": ["types/*"],
       "~components/*": ["components/*"]
     }
   }
