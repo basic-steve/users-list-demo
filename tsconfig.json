@@ -35,6 +35,7 @@
       "~types/*": ["types/*"],
       "~utils/*": ["utils/*"],
       "~pages/*": ["pages/*"],
+      "~ui/*": ["ui/*"],
       "~components/*": ["components/*"]
     }
   }
