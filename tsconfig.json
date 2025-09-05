@@ -33,6 +33,7 @@
     "baseUrl": "./src",
     "paths": {
       "~types/*": ["types/*"],
+      "~utils/*": ["utils/*"],
       "~pages/*": ["pages/*"],
       "~components/*": ["components/*"]
     }
