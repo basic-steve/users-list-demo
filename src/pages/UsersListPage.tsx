@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { fetchUsers } from "api/fetchUsers";
 
-import { UserCard } from "~components/UserCard/UserCard";
+import { UsersList } from "~components/UsersList/UsersList";
 import type { UsersFetchResponse } from "~types/UsersFetchResponse";
 
 export function UsersListPage() {
@@ -10,5 +10,5 @@ export function UsersListPage() {
     queryFn: fetchUsers,
   });
 
-  return data.users.map((user) => <UserCard key={user.id} {...user} />);
+  return <UsersList users={data.users} />;
 }
