@@ -1,4 +1,6 @@
-export async function fetchUser(id: number) {
+import { UserSchema, type User } from "~types/User";
+
+export async function fetchUser(id: number): Promise<User> {
   const response = await fetch(`https://dummyjson.com/user/${id}`);
 
   if (!response.ok) {
@@ -15,5 +17,5 @@ export async function fetchUser(id: number) {
     throw new Error(errorBody.message || "Unknown error");
   }
 
-  return response.json();
+  return response.json().then((json) => UserSchema.parse(json));
 }

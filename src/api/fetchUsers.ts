@@ -1,3 +1,5 @@
+import { UsersFetchResponseSchema } from "~types/UsersFetchResponse";
+
 export async function fetchUsers() {
   const response = await fetch("https://dummyjson.com/users");
 
@@ -11,5 +13,5 @@ export async function fetchUsers() {
     throw new Error(errorBody.message || "Unknown error");
   }
 
-  return await response.json();
+  return response.json().then((json) => UsersFetchResponseSchema.parse(json));
 }
