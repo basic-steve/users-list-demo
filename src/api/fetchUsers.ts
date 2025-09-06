@@ -1,7 +1,12 @@
-import { UsersFetchResponseSchema } from "~types/UsersFetchResponse";
+import {
+  UsersFetchResponseSchema,
+  type UsersFetchResponse,
+} from "~types/UsersFetchResponse";
 
-export async function fetchUsers() {
-  const response = await fetch("https://dummyjson.com/users");
+export async function fetchUsers(): Promise<UsersFetchResponse> {
+  const response = await fetch(
+    "https://dummyjson.com/users?select=id,username,firstName,lastName,email,image,role",
+  );
 
   if (!response.ok) {
     const errorBody = await response.json();

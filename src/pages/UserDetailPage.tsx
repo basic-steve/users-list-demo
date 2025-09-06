@@ -3,7 +3,7 @@ import { getRouteApi, Link } from "@tanstack/react-router";
 import { fetchUser } from "api/fetchUser";
 
 import { RoleBadge } from "~components/RoleBadge/RoleBadge";
-import type { User } from "~types/User";
+import type { DetailedUser } from "~types/User";
 import { Avatar } from "~ui/Avatar/Avatar";
 import { Card } from "~ui/Card/Card";
 import { Row } from "~ui/Row/Row";
@@ -12,7 +12,7 @@ const route = getRouteApi("/user/$id");
 
 export function UserDetailPage() {
   const { id } = route.useParams();
-  const { data } = useSuspenseQuery<User>({
+  const { data } = useSuspenseQuery<DetailedUser>({
     queryKey: ["user", id],
     queryFn: () => fetchUser(Number(id)),
   });
