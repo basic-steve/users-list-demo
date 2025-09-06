@@ -1,6 +1,6 @@
 import { cn } from "~utils/cn";
 
-import type { ButtonProps } from "./Button";
+import type { ButtonProps } from "./Button.types";
 
 export function Button({ className, ...props }: ButtonProps) {
   return (

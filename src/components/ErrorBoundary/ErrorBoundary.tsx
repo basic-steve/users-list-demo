@@ -1,4 +1,4 @@
-import { Button } from "~ui/Button/Button.types";
+import { Button } from "~ui/Button/Button";
 import { Layout } from "~ui/Layout/Layout";
 
 import type { ErrorBoundaryProps } from "./ErrorBoundary.types";
