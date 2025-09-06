@@ -3,9 +3,27 @@ import {
   type UsersFetchResponse,
 } from "~types/UsersFetchResponse";
 
-export async function fetchUsers(): Promise<UsersFetchResponse> {
+interface FetchUsersParams {
+  limit?: number;
+  skip?: number;
+}
+
+export async function fetchUsers({
+  limit,
+  skip,
+}: FetchUsersParams): Promise<UsersFetchResponse> {
+  const params = new URLSearchParams();
+
+  if (limit != undefined && limit > 0) {
+    params.set("limit", limit.toString());
+  }
+
+  if (skip != undefined && skip > 0) {
+    params.set("skip", skip.toString());
+  }
+
   const response = await fetch(
-    "https://dummyjson.com/users?select=id,username,firstName,lastName,email,image,role",
+    `https://dummyjson.com/users?select=id,username,firstName,lastName,email,image,role&${params.toString()}`,
   );
 
   if (!response.ok) {
