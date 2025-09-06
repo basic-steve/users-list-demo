@@ -1,36 +1,42 @@
-import type { Address } from "~types/Address";
-import type { Bank } from "~types/Bank";
-import type { Company } from "~types/Company";
-import type { Hair } from "~types/Hair";
-import type { UserRole } from "~types/UserRole";
+import { z } from "zod";
 
-export interface User {
-  id: number;
-  firstName: string;
-  lastName: string;
-  maidenName: string;
-  age: number;
-  gender: "male" | "female";
-  email: string;
-  phone: string;
-  username: string;
-  password: string;
-  birthDate: string;
-  image: string;
-  bloodGroup: string;
-  height: number;
-  weight: number;
-  eyeColor: string;
-  hair: Hair;
-  ip: string;
-  address: Address;
-  macAddress: string;
-  university: string;
-  bank: Bank;
-  company: Company;
-  ein: string;
-  ssn: string;
-  userAgent: string;
-  crypto: Crypto;
-  role: UserRole;
-}
+import { AddressSchema } from "./Address";
+import { CardInfoSchema } from "./CardInfo";
+import { CompanySchema } from "./Company";
+import { CryptoSchema } from "./Crypto";
+import { GenderSchema } from "./Gender";
+import { HairSchema } from "./Hair";
+import { UserRoleSchema } from "./UserRole";
+
+export const UserSchema = z.object({
+  id: z.number(),
+  firstName: z.string(),
+  lastName: z.string(),
+  maidenName: z.string(),
+  age: z.number(),
+  gender: GenderSchema,
+  email: z.string(),
+  phone: z.string(),
+  username: z.string(),
+  password: z.string(),
+  birthDate: z.string(),
+  image: z.string(),
+  bloodGroup: z.string(),
+  height: z.number(),
+  weight: z.number(),
+  eyeColor: z.string(),
+  hair: HairSchema,
+  ip: z.string(),
+  address: AddressSchema,
+  macAddress: z.string(),
+  university: z.string(),
+  bank: CardInfoSchema,
+  company: CompanySchema,
+  ein: z.string(),
+  ssn: z.string(),
+  userAgent: z.string(),
+  crypto: CryptoSchema,
+  role: UserRoleSchema,
+});
+
+export type User = z.infer<typeof UserSchema>;

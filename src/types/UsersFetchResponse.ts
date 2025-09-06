@@ -1,8 +1,12 @@
-import type { User } from "~types/User";
+import z from "zod";
 
-export interface UsersFetchResponse {
-  users: User[];
-  total: number;
-  skip: number;
-  limit: number;
-}
+import { UserSchema } from "./User";
+
+export const UsersFetchResponseSchema = z.object({
+  users: z.array(UserSchema),
+  total: z.number(),
+  skip: z.number(),
+  limit: z.number(),
+});
+
+export type UsersFetchResponse = z.infer<typeof UsersFetchResponseSchema>;

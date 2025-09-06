@@ -1,8 +1,12 @@
-import type { Address } from "~types/Address";
+import { z } from "zod";
 
-export interface Company {
-  department: string;
-  name: string;
-  title: string;
-  address: Address;
-}
+import { AddressSchema } from "./Address";
+
+export const CompanySchema = z.object({
+  department: z.string(),
+  name: z.string(),
+  title: z.string(),
+  address: AddressSchema,
+});
+
+export type Company = z.infer<typeof CompanySchema>;
