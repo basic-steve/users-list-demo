@@ -10,7 +10,11 @@ interface RouterContext {
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-  component: () => (
+  component: RootRoute,
+});
+
+function RootRoute() {
+  return (
     <>
       <Outlet />
       <TanstackDevtools
@@ -26,5 +30,5 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         ]}
       />
     </>
-  ),
-});
+  );
+}
