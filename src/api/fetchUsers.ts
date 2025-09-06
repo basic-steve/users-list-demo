@@ -6,10 +6,6 @@ export async function fetchUsers() {
   if (!response.ok) {
     const errorBody = await response.json();
 
-    if (response.status === 500) {
-      throw new Error("Internal Server Error");
-    }
-
     throw new Error(errorBody.message || "Unknown error");
   }
 
