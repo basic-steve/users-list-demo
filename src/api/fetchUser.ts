@@ -6,7 +6,7 @@ export async function fetchUser(id: number): Promise<User> {
   if (!response.ok) {
     const errorBody = await response.json();
 
-    throw new Error(errorBody.message || "Unknown error");
+    throw new Error(errorBody.message ?? "Unknown error");
   }
 
   return response.json().then((json) => UserSchema.parse(json));
