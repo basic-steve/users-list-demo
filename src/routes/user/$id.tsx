@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 import { ErrorBoundary } from "~components/ErrorBoundary/ErrorBoundary";
 import { UserDetailPage } from "~pages/UserDetailPage";
-import { Layout } from "~ui/Layout/Layout";
+import { Container } from "~ui/Container/Container";
 
 export const Route = createFileRoute("/user/$id")({
   component: UserDetailRoute,
@@ -12,10 +12,10 @@ export const Route = createFileRoute("/user/$id")({
 
 function UserDetailRoute() {
   return (
-    <Layout>
+    <Container>
       <Suspense fallback={<span>Loading...</span>}>
         <UserDetailPage />
       </Suspense>
-    </Layout>
+    </Container>
   );
 }
