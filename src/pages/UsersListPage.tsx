@@ -41,7 +41,7 @@ export function UsersListPage() {
         </Container>
       </header>
 
-      <main className="overflow-y-auto">
+      <main className="h-full overflow-y-auto">
         <Container>
           <UsersList users={users} />
         </Container>
