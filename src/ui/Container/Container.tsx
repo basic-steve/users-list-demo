@@ -1,5 +1,9 @@
-import type { PropsWithChildren } from "react";
+import { cn } from "~utils/cn";
 
-export function Container({ children }: PropsWithChildren) {
-  return <div className="mx-auto w-full max-w-7xl">{children}</div>;
+import type { ContainerProps } from "./Container.types";
+
+export function Container({ children, className }: ContainerProps) {
+  return (
+    <div className={cn("mx-auto w-full max-w-7xl", className)}>{children}</div>
+  );
 }
