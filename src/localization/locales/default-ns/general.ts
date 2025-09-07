@@ -1,5 +1,5 @@
 export const general = {
-  "app.title": "User List",
+  "app.title": "Users List",
   "pagination.button.prev": "Prev",
   "pagination.button.next": "Next",
   "pagination.label.page": "Page",

@@ -1,6 +1,5 @@
 {
-  "short_name": "TanStack App",
-  "name": "Create TanStack App Sample",
+  "name": "Users list demo",
   "icons": [
     {
       "src": "favicon.ico",

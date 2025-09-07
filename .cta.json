@@ -1,5 +1,5 @@
 {
-  "projectName": "user-list-demo",
+  "projectName": "users-list-demo",
   "mode": "file-router",
   "typescript": true,
   "tailwind": true,
