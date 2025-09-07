@@ -1,12 +1,15 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { useDebounceCallback } from "usehooks-ts";
+import { useDebounceCallback, useMediaQuery } from "usehooks-ts";
 
 import { Pagination } from "~components/Pagination/Pagination";
 import { UsersList } from "~components/UsersList/UsersList";
 import type { IndexRouteSearchParams } from "~types/IndexRouteSearchParams";
 import type { UsersFetchResponse } from "~types/UsersFetchResponse";
+import { Button } from "~ui/Button/Button";
 import { Container } from "~ui/Container/Container";
+import { Input } from "~ui/Input/Input";
+import { Select } from "~ui/Select/Select";
 
 interface UserListPageProps extends UsersFetchResponse {
   params: IndexRouteSearchParams;
@@ -22,6 +25,8 @@ export function UsersListPage({
   const [email, setEmail] = useState(params.email);
   const [filterKey, setFilterKey] = useState(params.filterKey);
   const [filterValue, setFilterValue] = useState(params.filterValue);
+  const [isFilterPanelVisible, setIsFilterPanelVisible] = useState(false);
+  const isViewportGreaterThan768 = useMediaQuery("(min-width: 768px)");
 
   const navigate = useNavigate();
 
@@ -64,76 +69,99 @@ export function UsersListPage({
   return (
     <div className="flex h-dvh flex-col">
       <header className="border-b border-gray-200 bg-white">
-        <Container>
-          <h1 className="p-4 text-2xl font-bold md:text-3xl">Users list</h1>
-          <div className="flex flex-wrap gap-2">
-            <div>
-              <label htmlFor="email">Email</label>
-              <input
-                type="email"
-                id="email"
-                value={email}
-                placeholder="Email"
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  debounced(e.target.value);
-                }}
-              />
-            </div>
-            <div>
-              <label htmlFor="gender">Gender</label>
-              <select
-                id="gender"
-                value={filterKey === "gender" ? filterValue : ""}
-                onChange={(e) => {
-                  setFilterKey("gender");
-                  setFilterValue(e.target.value);
-
-                  navigate({
-                    to: "/",
-                    search: (prev) => ({
-                      ...prev,
-                      filterKey: "gender",
-                      filterValue: e.target.value,
-                      limit,
-                      skip: 0,
-                    }),
-                  });
-                }}
+        <Container className="space-y-6 p-4">
+          <div className="flex items-center justify-between">
+            <h1 className="text-2xl font-bold md:text-3xl">Users list</h1>
+            <Button
+              className="md:hidden"
+              onClick={() => setIsFilterPanelVisible(!isFilterPanelVisible)}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.5}
+                stroke="currentColor"
+                className="size-5"
               >
-                <option value="other">All</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-              </select>
-            </div>
-            <div>
-              <label htmlFor="role">Role</label>
-              <select
-                id="role"
-                value={filterKey === "role" ? filterValue : ""}
-                onChange={(e) => {
-                  setFilterKey("role");
-                  setFilterValue(e.target.value);
-
-                  navigate({
-                    to: "/",
-                    search: (prev) => ({
-                      ...prev,
-                      filterKey: "role",
-                      filterValue: e.target.value,
-                      limit,
-                      skip: 0,
-                    }),
-                  });
-                }}
-              >
-                <option value="other">All</option>
-                <option value="user">User</option>
-                <option value="moderator">Moderator</option>
-                <option value="administrator">Administrator</option>
-              </select>
-            </div>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"
+                />
+              </svg>
+            </Button>
           </div>
+          {(isFilterPanelVisible || isViewportGreaterThan768) && (
+            <>
+              <div className="flex flex-wrap gap-x-2 gap-y-3">
+                <div className="w-full md:w-auto">
+                  <Input
+                    type="email"
+                    label="Email"
+                    id="email"
+                    value={email}
+                    placeholder="Email"
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      debounced(e.target.value);
+                    }}
+                  />
+                </div>
+
+                <Select
+                  id="gender"
+                  label="Gender"
+                  defaultValue={filterKey === "gender" ? filterValue : ""}
+                  onChange={(e) => {
+                    setFilterKey("gender");
+                    setFilterValue(e.currentTarget.value);
+
+                    navigate({
+                      to: "/",
+                      search: (prev) => ({
+                        ...prev,
+                        filterKey: "gender",
+                        filterValue: e.currentTarget.value,
+                        limit,
+                        skip: 0,
+                      }),
+                    });
+                  }}
+                >
+                  <option value="other">All</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </Select>
+
+                <Select
+                  id="role"
+                  label="Role"
+                  defaultValue={filterKey === "role" ? filterValue : ""}
+                  onChange={(e) => {
+                    setFilterKey("role");
+                    setFilterValue(e.currentTarget.value);
+
+                    navigate({
+                      to: "/",
+                      search: (prev) => ({
+                        ...prev,
+                        filterKey: "role",
+                        filterValue: e.currentTarget.value,
+                        limit,
+                        skip: 0,
+                      }),
+                    });
+                  }}
+                >
+                  <option value="">All</option>
+                  <option value="user">User</option>
+                  <option value="moderator">Moderator</option>
+                  <option value="administrator">Administrator</option>
+                </Select>
+              </div>
+            </>
+          )}
         </Container>
       </header>
 
