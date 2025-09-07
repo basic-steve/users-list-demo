@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { fetchUser } from "api/fetchUser";
+import { useTranslation } from "react-i18next";
 
 import { RoleBadge } from "~components/RoleBadge/RoleBadge";
 import type { DetailedUser } from "~types/User";
@@ -11,6 +12,7 @@ import { Row } from "~ui/Row/Row";
 const route = getRouteApi("/user/$id");
 
 export function UserDetailPage() {
+  const { t: general } = useTranslation("general");
   const { id } = route.useParams();
   const { data } = useSuspenseQuery<DetailedUser>({
     queryKey: ["user", id],
@@ -42,7 +44,10 @@ export function UserDetailPage() {
   return (
     <div className="space-y-6 p-4">
       <div className="flex items-start gap-4">
-        <Avatar src={image} alt={`${firstName} ${lastName} profile pic`} />
+        <Avatar
+          src={image}
+          alt={general("avatar.alt.title", { firstName, lastName })}
+        />
         <div className="space-y-3">
           <div>
             <div className="flex items-center gap-3">
@@ -59,45 +64,71 @@ export function UserDetailPage() {
             </div>
           </div>
           <Link to="/" className="text-sm text-blue-600">
-            ← Back to list
+            {general("page.userDetail.navigation.label.back.button")}
           </Link>
         </div>
       </div>
 
       <Card>
         <section>
-          <Row label="Username">{username}</Row>
-          <Row label="Gender">{gender}</Row>
-          <Row label="Age">{age}</Row>
-          <Row label="Phone">
+          <Row label={general("page.userDetail.prop.username")}>{username}</Row>
+          <Row label={general("page.userDetail.prop.gender")}>{gender}</Row>
+          <Row label={general("page.userDetail.prop.age")}>{age}</Row>
+          <Row label={general("page.userDetail.prop.phone")}>
             <a href={`tel:${phone}`}>{phone}</a>
           </Row>
-          <Row label="Birth date">{birthDate}</Row>
-          <Row label="Blood group">{bloodGroup}</Row>
-          <Row label="Height/Weight">
-            {height} cm / {weight} kg
+          <Row label={general("page.userDetail.prop.birthDate")}>
+            {birthDate}
           </Row>
-          <Row label="Eye color">{eyeColor}</Row>
-          <Row label="Hair">
-            {hair?.color} - {hair?.type}
+          <Row label={general("page.userDetail.prop.bloodGroup")}>
+            {bloodGroup}
           </Row>
-          <Row label="Address">
-            {address?.address}, {address?.city}, {address?.state}{" "}
-            {address?.postalCode} – {address?.country}
+          <Row label={general("page.userDetail.prop.heightWeight")}>
+            {general("page.userDetail.value.heightWeight", { height, weight })}
           </Row>
-          <Row label="Coordinates">
-            {address?.coordinates?.lat}, {address?.coordinates?.lng}
+          <Row label={general("page.userDetail.prop.eyeColor")}>{eyeColor}</Row>
+          <Row label={general("page.userDetail.prop.hair")}>
+            {general("page.userDetail.value.hair", {
+              color: hair?.color,
+              type: hair?.type,
+            })}
+          </Row>
+          <Row label={general("page.userDetail.prop.address")}>
+            {general("page.userDetail.value.address", {
+              address: address?.address,
+              city: address?.city,
+              state: address?.state,
+              postalCode: address?.postalCode,
+              country: address?.country,
+            })}
+          </Row>
+          <Row label={general("page.userDetail.prop.coordinates")}>
+            {general("page.userDetail.value.coordinates", {
+              latitude: address?.coordinates?.lat,
+              longitude: address?.coordinates?.lng,
+            })}
           </Row>
 
-          <Row label="University">{university}</Row>
-          <Row label="Company">
-            {company?.name} - {company?.department} - {company?.title}
+          <Row label={general("page.userDetail.prop.university")}>
+            {university}
           </Row>
-          <Row label="Company address">
-            {company?.address?.address}, {company?.address?.city},
-            {company?.address?.country}
+          <Row label={general("page.userDetail.prop.company")}>
+            {general("page.userDetail.value.company", {
+              name: company?.name,
+              department: company?.department,
+              title: company?.title,
+            })}
           </Row>
-          <Row label="User agent">{userAgent}</Row>
+          <Row label={general("page.userDetail.prop.companyAddress")}>
+            {general("page.userDetail.value.companyAddress", {
+              address: company?.address?.address,
+              city: company?.address?.city,
+              country: company?.address?.country,
+            })}
+          </Row>
+          <Row label={general("page.userDetail.prop.userAgent")}>
+            {userAgent}
+          </Row>
         </section>
       </Card>
     </div>

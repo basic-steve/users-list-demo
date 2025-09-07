@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 
 import { RoleBadge } from "~components/RoleBadge/RoleBadge";
 import { Avatar } from "~ui/Avatar/Avatar";
@@ -15,6 +16,8 @@ export function UserCard({
   image,
   role,
 }: UserCardProps) {
+  const { t: general } = useTranslation("general");
+
   return (
     <Link
       to="/user/$id"
@@ -23,7 +26,10 @@ export function UserCard({
     >
       <Card className="flex flex-col gap-4">
         <div className="flex items-start justify-between">
-          <Avatar src={image} alt={`${firstName} ${lastName} profile pic`} />
+          <Avatar
+            src={image}
+            alt={general("avatar.alt.title", { firstName, lastName })}
+          />
           <RoleBadge role={role} />
         </div>
         <div className="flex flex-col gap-2">

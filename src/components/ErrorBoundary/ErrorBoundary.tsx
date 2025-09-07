@@ -13,7 +13,7 @@ export function ErrorBoundary({ reset, error }: ErrorBoundaryProps) {
       <main className="space-y-4 p-4">
         <h1 className="text-xl font-bold">{errors("error.title")}</h1>
         <pre>{error.message}</pre>
-        <Button onClick={() => reset()}>Try again</Button>
+        <Button onClick={() => reset()}>{errors("error.button.reset")}</Button>
       </main>
     </Container>
   );

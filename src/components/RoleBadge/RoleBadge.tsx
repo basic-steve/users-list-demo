@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import type { UserRole } from "~types/UserRole";
 import { Badge } from "~ui/Badge/Badge";
 
@@ -9,14 +11,15 @@ const roleColor: Record<UserRole, string> = {
   user: "",
 };
 
-const roleLabel: Record<UserRole, string> = {
-  admin: "Administrator",
-  moderator: "Moderator",
-  user: "",
-};
+const roleLabel = {
+  admin: "roles.admin",
+  moderator: "roles.moderator",
+  user: "roles.user",
+} as const satisfies Record<UserRole, string>;
 
 export function RoleBadge({ role }: RoleBadgeProps) {
-  const label = roleLabel[role];
+  const { t: general } = useTranslation("general");
+  const label = general(roleLabel[role]);
 
   if (!label) return null;
 

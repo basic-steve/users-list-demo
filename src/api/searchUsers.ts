@@ -1,3 +1,5 @@
+import { t } from "i18next";
+
 import {
   UsersFetchResponseSchema,
   type UsersFetchResponse,
@@ -33,7 +35,7 @@ export async function searchUsers({
   if (!response.ok) {
     const errorBody = await response.json();
 
-    throw new Error(errorBody.message ?? "Unknown error");
+    throw new Error(errorBody.message ?? t("error.unknown", { ns: "errors" }));
   }
 
   return response.json().then((json) => UsersFetchResponseSchema.parse(json));

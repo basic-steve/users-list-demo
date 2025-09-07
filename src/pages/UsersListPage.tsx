@@ -78,6 +78,11 @@ export function UsersListPage({
               {general("app.title")}
             </h1>
             <Button
+              title={
+                isFilterPanelVisible
+                  ? general("page.usersList.filtersButton.close.title")
+                  : general("page.usersList.filtersButton.open.title")
+              }
               className="md:hidden"
               onClick={() => setIsFilterPanelVisible(!isFilterPanelVisible)}
             >
@@ -103,7 +108,7 @@ export function UsersListPage({
                 <div className="w-full md:w-auto">
                   <Input
                     type="email"
-                    label="Email"
+                    label={general("page.usersList.filters.label.email")}
                     id="email"
                     value={email}
                     placeholder="Email"
@@ -116,7 +121,7 @@ export function UsersListPage({
 
                 <Select
                   id="gender"
-                  label="Gender"
+                  label={general("page.usersList.filters.label.gender")}
                   defaultValue={filterKey === "gender" ? filterValue : ""}
                   onChange={(e) => {
                     setFilterKey("gender");
@@ -134,14 +139,20 @@ export function UsersListPage({
                     });
                   }}
                 >
-                  <option value="other">All</option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
+                  <option value="">
+                    {general("page.usersList.filters.gender.option.all")}
+                  </option>
+                  <option value="male">
+                    {general("page.usersList.filters.gender.option.male")}
+                  </option>
+                  <option value="female">
+                    {general("page.usersList.filters.gender.option.female")}
+                  </option>
                 </Select>
 
                 <Select
                   id="role"
-                  label="Role"
+                  label={general("page.usersList.filters.label.role")}
                   defaultValue={filterKey === "role" ? filterValue : ""}
                   onChange={(e) => {
                     setFilterKey("role");
@@ -159,10 +170,20 @@ export function UsersListPage({
                     });
                   }}
                 >
-                  <option value="">All</option>
-                  <option value="user">User</option>
-                  <option value="moderator">Moderator</option>
-                  <option value="administrator">Administrator</option>
+                  <option value="">
+                    {general("page.usersList.filters.role.option.all")}
+                  </option>
+                  <option value="user">
+                    {general("page.usersList.filters.role.option.user")}
+                  </option>
+                  <option value="moderator">
+                    {general("page.usersList.filters.role.option.moderator")}
+                  </option>
+                  <option value="administrator">
+                    {general(
+                      "page.usersList.filters.role.option.administrator",
+                    )}
+                  </option>
                 </Select>
               </div>
             </>
