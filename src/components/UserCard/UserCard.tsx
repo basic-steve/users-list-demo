@@ -21,7 +21,7 @@ export function UserCard({
   return (
     <Link
       to="/user/$id"
-      params={{ id: id.toString() }}
+      params={{ id }}
       className="rounded-md focus-visible:outline-indigo-600"
     >
       <Card className="flex flex-col gap-4">

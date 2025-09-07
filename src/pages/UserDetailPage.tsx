@@ -1,6 +1,4 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { getRouteApi, Link } from "@tanstack/react-router";
-import { fetchUser } from "api/fetchUser";
+import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
 import { RoleBadge } from "~components/RoleBadge/RoleBadge";
@@ -9,15 +7,12 @@ import { Avatar } from "~ui/Avatar/Avatar";
 import { Card } from "~ui/Card/Card";
 import { Row } from "~ui/Row/Row";
 
-const route = getRouteApi("/user/$id");
+interface UserDetailPageProps {
+  user: DetailedUser;
+}
 
-export function UserDetailPage() {
+export function UserDetailPage({ user }: UserDetailPageProps) {
   const { t: general } = useTranslation("general");
-  const { id } = route.useParams();
-  const { data } = useSuspenseQuery<DetailedUser>({
-    queryKey: ["user", id],
-    queryFn: () => fetchUser(Number(id)),
-  });
 
   const {
     image,
@@ -39,7 +34,7 @@ export function UserDetailPage() {
     university,
     company,
     userAgent,
-  } = data;
+  } = user;
 
   return (
     <div className="space-y-6 p-4">
