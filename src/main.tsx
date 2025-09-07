@@ -1,6 +1,8 @@
 import { RouterProvider, createRouter } from "@tanstack/react-router";
+import { i18nextDefault } from "localization/i18next.ts";
 import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
+import { I18nextProvider } from "react-i18next";
 
 import * as TanStackQueryProvider from "./integrations/tanstack-query/root-provider.tsx";
 // Import the generated route tree
@@ -35,9 +37,11 @@ if (rootElement && !rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement);
   root.render(
     <StrictMode>
-      <TanStackQueryProvider.Provider {...TanStackQueryProviderContext}>
-        <RouterProvider router={router} />
-      </TanStackQueryProvider.Provider>
+      <I18nextProvider i18n={i18nextDefault}>
+        <TanStackQueryProvider.Provider {...TanStackQueryProviderContext}>
+          <RouterProvider router={router} />
+        </TanStackQueryProvider.Provider>
+      </I18nextProvider>
     </StrictMode>,
   );
 }

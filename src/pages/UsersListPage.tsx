@@ -1,5 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDebounceCallback, useMediaQuery } from "usehooks-ts";
 
 import { Pagination } from "~components/Pagination/Pagination";
@@ -22,6 +23,8 @@ export function UsersListPage({
   limit,
   params,
 }: UserListPageProps) {
+  const { t: general } = useTranslation("general");
+
   const [email, setEmail] = useState(params.email);
   const [filterKey, setFilterKey] = useState(params.filterKey);
   const [filterValue, setFilterValue] = useState(params.filterValue);
@@ -71,7 +74,9 @@ export function UsersListPage({
       <header className="border-b border-gray-200 bg-white">
         <Container className="space-y-6 p-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold md:text-3xl">Users list</h1>
+            <h1 className="text-2xl font-bold md:text-3xl">
+              {general("app.title")}
+            </h1>
             <Button
               className="md:hidden"
               onClick={() => setIsFilterPanelVisible(!isFilterPanelVisible)}
