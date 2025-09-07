@@ -1,15 +1,15 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import type { RouteSearchParams } from "routes";
 import { useDebounceCallback } from "usehooks-ts";
 
 import { Pagination } from "~components/Pagination/Pagination";
 import { UsersList } from "~components/UsersList/UsersList";
+import type { IndexRouteSearchParams } from "~types/IndexRouteSearchParams";
 import type { UsersFetchResponse } from "~types/UsersFetchResponse";
 import { Container } from "~ui/Container/Container";
 
 interface UserListPageProps extends UsersFetchResponse {
-  params: RouteSearchParams;
+  params: IndexRouteSearchParams;
 }
 
 export function UsersListPage({

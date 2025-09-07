@@ -3,27 +3,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { fetchUsers } from "api/fetchUsers";
 import { filterUsers } from "api/filterUsers";
 import { searchUsers } from "api/searchUsers";
-import { z } from "zod";
 
 import { ErrorBoundary } from "~components/ErrorBoundary/ErrorBoundary";
 import { UsersListPage } from "~pages/UsersListPage";
+import { IndexRouteSearchParamsSchema } from "~types/IndexRouteSearchParams";
 
 const DEFAULT_LIMIT = 30;
-
-export const RouteSearchParamsSchema = z.object({
-  skip: z.number().min(0).optional(),
-  email: z.string().optional(),
-  filterKey: z.string().optional(),
-  filterValue: z.string().optional(),
-});
-
-export type RouteSearchParams = z.infer<typeof RouteSearchParamsSchema>;
 
 export const Route = createFileRoute("/")({
   component: IndexRoute,
   pendingComponent: () => <span>Loading...</span>,
   errorComponent: (props) => <ErrorBoundary {...props} />,
-  validateSearch: RouteSearchParamsSchema,
+  validateSearch: IndexRouteSearchParamsSchema,
   loaderDeps: ({ search: { skip, filterKey, filterValue, email } }) => ({
     skip,
     filterKey,
