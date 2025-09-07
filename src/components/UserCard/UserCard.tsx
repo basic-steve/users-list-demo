@@ -16,7 +16,11 @@ export function UserCard({
   role,
 }: UserCardProps) {
   return (
-    <Link to="/user/$id" params={{ id: id.toString() }}>
+    <Link
+      to="/user/$id"
+      params={{ id: id.toString() }}
+      className="rounded-md focus-visible:outline-indigo-600"
+    >
       <Card className="flex flex-col gap-4">
         <div className="flex items-start justify-between">
           <Avatar src={image} alt={`${firstName} ${lastName} profile pic`} />
