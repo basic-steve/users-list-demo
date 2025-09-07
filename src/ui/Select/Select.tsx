@@ -1,4 +1,4 @@
-import type { SelectProps } from "./Select.ypes";
+import type { SelectProps } from "./Select.types";
 
 export function Select({ label, id, children, ...props }: SelectProps) {
   return (
