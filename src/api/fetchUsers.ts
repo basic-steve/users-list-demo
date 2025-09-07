@@ -4,8 +4,8 @@ import {
 } from "~types/UsersFetchResponse";
 
 interface FetchUsersParams {
-  limit?: number;
-  skip?: number;
+  limit?: number | undefined;
+  skip?: number | undefined;
 }
 
 export async function fetchUsers({
