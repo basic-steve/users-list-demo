@@ -29,7 +29,7 @@ export async function searchUsers({
   }
 
   const response = await fetch(
-    `https://dummyjson.com/users/search?select=id,username,firstName,lastName,email,image,role&${params.toString()}`,
+    `https://dummyjson.com/users/search?select=id,username,firstName,lastName,email,image,role&${params}`,
   );
 
   if (!response.ok) {
