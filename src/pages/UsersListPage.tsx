@@ -84,7 +84,7 @@ export function UsersListPage({
                   : general("page.usersList.filtersButton.open.title")
               }
               className="md:hidden"
-              onClick={() => setIsFilterPanelVisible(!isFilterPanelVisible)}
+              onClick={() => setIsFilterPanelVisible((s) => !s)}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
