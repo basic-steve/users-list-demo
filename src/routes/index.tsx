@@ -34,7 +34,11 @@ export const Route = createFileRoute("/")({
       );
     }
 
-    if (filterKey != undefined && filterValue != undefined) {
+    if (
+      filterKey != undefined &&
+      filterValue != undefined &&
+      filterValue !== ""
+    ) {
       return queryClient.ensureQueryData(
         queryOptions({
           queryKey: ["users", skip, filterKey, filterValue],
