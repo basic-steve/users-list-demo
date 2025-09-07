@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
     const { skip = 0, filterKey, filterValue, email } = deps;
     const { queryClient } = context;
 
-    if (email) {
+    if (email != undefined && email !== "") {
       return queryClient.ensureQueryData(
         queryOptions({
           queryKey: ["users", skip, email],
